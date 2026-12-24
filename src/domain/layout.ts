@@ -8,6 +8,6 @@ export function sceneLayout(width: number, height: number, { board, crowded }: C
   const compact = isCompact(width, height);
   const columns = width >= 600 && width > height;
   if (!compact) return { compact, columns, pictureHeight: Math.min(width * 0.3, height * 0.33) };
-  if (crowded || (columns && board)) return { compact, columns, pictureHeight: 0 };
+  if (crowded || (board && (columns || height < 600))) return { compact, columns, pictureHeight: 0 };
   return { compact, columns, pictureHeight: Math.min(width * 0.58, height * (columns ? 0.4 : board ? 0.21 : 0.27)) };
 }
