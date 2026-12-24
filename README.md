@@ -4,6 +4,8 @@ Acompañamiento para personas con demencia leve o moderada y para quienes las cu
 
 > En desarrollo. No es un producto sanitario, no diagnostica y no debe ser el único control de la medicación. Los contenidos y umbrales están pendientes de revisión clínica.
 
+[Ver la demo](https://cljuarez97.github.io/panchis/) (usa datos inventados).
+
 ## Uso
 
 ```bash

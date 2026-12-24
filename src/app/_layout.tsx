@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 
 import { StoreProvider, useStore } from '@/state/store';
+import { DemoNotice } from '@/ui/demo-notice';
 import { colors } from '@/ui/theme';
 
 function Screens() {
@@ -25,6 +26,7 @@ function Screens() {
 export default function RootLayout() {
   return (
     <StoreProvider>
+      <DemoNotice />
       <Screens />
     </StoreProvider>
   );
