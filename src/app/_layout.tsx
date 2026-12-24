@@ -1,5 +1,7 @@
 import { Stack } from 'expo-router';
+import { useEffect } from 'react';
 
+import { prepareOffline } from '@/state/offline';
 import { StoreProvider, useStore } from '@/state/store';
 import { DemoNotice } from '@/ui/demo-notice';
 import { colors } from '@/ui/theme';
@@ -24,6 +26,7 @@ function Screens() {
 }
 
 export default function RootLayout() {
+  useEffect(() => { void prepareOffline(); }, []);
   return (
     <StoreProvider>
       <DemoNotice />
