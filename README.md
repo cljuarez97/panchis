@@ -1,56 +1,42 @@
-# Welcome to your Expo app 👋
+# Panchis
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Acompañamiento para personas con demencia leve o moderada y para quienes las cuidan. Expo SDK 58, React Native y TypeScript.
 
-## Get started
+> En desarrollo. No es un producto sanitario, no diagnostica y no debe ser el único control de la medicación. Los contenidos y umbrales están pendientes de revisión clínica.
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Uso
 
 ```bash
-npm run reset-project
+pnpm install
+pnpm web
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+| Comando | Qué hace |
+| --- | --- |
+| `pnpm test` | Tests con Jest |
+| `pnpm typecheck` | Comprueba los tipos |
+| `pnpm lint` | ESLint |
+| `pnpm build` | Web estática en `dist/` |
 
-### Other setup steps
+## Estructura
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- `src/domain`: reglas puras y probadas (rutina, sesiones, avisos de bienestar). Sin React.
+- `src/state`: estado y guardado local, validado con Zod al leer.
+- `src/ui`: componentes accesibles compartidos.
+- `src/app`: pantallas (Expo Router). `/` es la tableta y `/cuidado` la zona de quien cuida.
 
-## Learn more
+## Reglas del producto
 
-To learn more about developing your project with Expo, look at the following resources:
+- La tableta nunca muestra la medicación; solo la confirma quien cuida.
+- Ninguna respuesta es incorrecta. No hay puntos, tiempo ni niveles perdidos.
+- Los avisos recomiendan hablar con un profesional; no interpretan ni diagnostican.
+- El PIN evita entradas accidentales. No es una medida de seguridad y los datos locales no están cifrados por la app.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Pendiente antes de usarla con personas reales
 
-## Join the community
+- Revisión clínica de sesiones (`src/domain/sessions.ts`) y umbrales (`src/domain/wellbeing.ts`).
+- Evaluación legal: protección de datos de salud y posible clasificación como producto sanitario.
+- Pruebas con personas con demencia, cuidadores y lectores de pantalla.
+- Sincronización cifrada entre tableta y móvil, y recordatorios en el móvil de quien cuida.
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Los temas de las sesiones se basan en el manual descrito en [Woods et al. 2023, Cochrane CD005562.pub3](https://pmc.ncbi.nlm.nih.gov/articles/PMC9891430/). Esa revisión no evaluó Panchis.
