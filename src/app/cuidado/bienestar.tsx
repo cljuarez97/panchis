@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Share } from 'react-native';
 
+import { country } from '@/domain/country';
 import { dateKey } from '@/domain/dates';
 import { carerLabels, levelLabels, moodLabels, type Level, type Mood } from '@/domain/model';
 import { notices, report } from '@/domain/wellbeing';
@@ -27,9 +28,11 @@ function WellbeingDay({ today }: { today: string }) {
   const [confusion, setConfusion] = useState<'si' | 'no' | null>(saved ? (saved.suddenConfusion ? 'si' : 'no') : null);
   const [status, setStatus] = useState<'idle' | 'missing' | 'saved'>('idle');
   const [note, setNote] = useState('');
+  const [callNote, setCallNote] = useState('');
   const emergency = data.profile?.emergencyNumber ?? '';
   const edit = <T,>(set: (v: T) => void) => (v: T) => { set(v); setStatus('idle'); };
 
+  const dial = async (number: string) => { setCallNote((await call(number)) ? '' : `Marca ${number} desde un teléfono.`); };
   const save = () => {
     if (!mood || !sleep || !appetite || !confusion) { setStatus('missing'); return; }
     dispatch({ type: 'saveWellbeing', entry: { date: today, mood, sleep, appetite, suddenConfusion: confusion === 'si' } });
@@ -59,7 +62,10 @@ function WellbeingDay({ today }: { today: string }) {
       </Section>
       <Section title="Si hay peligro">
         <Body>Si alguien piensa en hacerse daño, o la persona está en peligro, llama ahora.</Body>
-        <Button kind="danger" label={`Llamar al ${emergency}`} onPress={async () => { if (!(await call(emergency))) setNote(`Marca ${emergency} desde un teléfono.`); }} />
+        <Button kind="danger" label={`Llamar al ${emergency}`} onPress={() => dial(emergency)} />
+        <Body>{country.emotionalSupport.hint}</Body>
+        <Button label={`Llamar al ${country.emotionalSupport.number}`} hint="apoyo emocional" onPress={() => dial(country.emotionalSupport.number)} />
+        {callNote ? <Banner tone="warn">{callNote}</Banner> : null}
       </Section>
       <Section title="Resumen para la consulta">
         <Body>{report(data, today)}</Body>

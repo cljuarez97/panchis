@@ -1,10 +1,11 @@
 import { useState } from 'react';
 
+import { country } from '@/domain/country';
 import { profileSchema, type Profile, type Support } from '@/domain/model';
 
 import { Body, Button, Choice, Field } from './kit';
 
-const blank: Profile = { personName: '', carerName: '', carerPhone: '', emergencyNumber: '', pin: '', support: 'moderado' };
+const blank: Profile = { personName: '', carerName: '', carerPhone: '', emergencyNumber: country.emergency.number, pin: '', support: 'moderado' };
 const supportLabels: Record<Support, string> = { leve: 'Leve', moderado: 'Moderado' };
 
 export function ProfileForm({ initial = blank, submit, onSave }: { initial?: Profile; submit: string; onSave: (profile: Profile) => void }) {
@@ -24,7 +25,7 @@ export function ProfileForm({ initial = blank, submit, onSave }: { initial?: Pro
       <Field label="Nombre de la persona a la que cuidas" autoComplete="off" {...field('personName')} />
       <Field label="Tu nombre" autoComplete="given-name" {...field('carerName')} />
       <Field label="Tu teléfono" keyboardType="phone-pad" autoComplete="tel" hint="El botón de llamada de la tableta marca este número." {...field('carerPhone')} />
-      <Field label="Número de emergencias" keyboardType="phone-pad" hint="El de tu país, por ejemplo 911 en México o 112 en España." {...field('emergencyNumber')} />
+      <Field label="Número de emergencias" keyboardType="phone-pad" hint={country.emergency.hint} {...field('emergencyNumber')} />
       <Field label="PIN de 4 cifras" keyboardType="number-pad" maxLength={4} autoComplete="off" hint="Evita entrar por accidente en tu zona. No cifra los datos." {...field('pin')} />
       <Choice label="Apoyo en las sesiones" options={supportLabels} value={form.support} onChange={support => setForm({ ...form, support })} />
       <Body soft>Leve: pregunta abierta, luego pista e ideas. Moderado: frases cortas e ideas a la vista.</Body>

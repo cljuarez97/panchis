@@ -19,22 +19,22 @@ export const sessions: Session[] = [
   { id: 'aromas', theme: 'Los sentidos', name: 'Aromas y sabores', prep: 'Ten a mano café, canela o una fruta.', steps: [
     { art: 'cafe', title: 'El olor del café', ask: '¿A qué te recuerda?', clue: 'Piensa en una cocina por la mañana.', ideas: ['Al desayuno', 'A una visita'], more: ['Al trabajo', 'A mi casa'], talk: ['¿Quién estaba contigo?', 'Es un olor muy agradable.'] },
     { title: 'Dulce o salado', ask: '¿Qué te apetece más?', clue: 'El chocolate es dulce y el queso es salado.', ideas: ['Dulce', 'Salado'], more: ['Los dos', 'Picante'], talk: ['¿Cuál es tu plato favorito?', 'Suena muy rico.'] },
-    { title: 'Frutas que nos gustan', ask: 'Digamos todas las que se nos ocurran.', clue: 'Una es amarilla y se pela con la mano.', ideas: ['Plátano', 'Naranja'], more: ['Mango', 'Sandía'], talk: ['¿Qué otra fruta añadimos?', 'Es una fruta muy rica.'] },
+    { title: 'Frutas que nos gustan', ask: 'Digamos todas las que se nos ocurran.', clue: 'Una es amarilla y se pela con la mano.', ideas: ['Banano', 'Naranja'], more: ['Mango', 'Jocote'], talk: ['¿Qué otra fruta añadimos?', 'Es una fruta muy rica.'] },
   ] },
-  { id: 'texturas', theme: 'Los sentidos', name: 'Tocar y escuchar', prep: 'Ten a mano una manta, una cuchara y algo que suene.', steps: [
-    { title: 'Una manta suave', ask: '¿Qué te apetece hacer con ella?', clue: 'Sirve cuando hace frío.', ideas: ['Taparme', 'Doblarla'], more: ['Guardarla', 'Sentarme encima'], talk: ['¿Quién tejía en tu casa?', 'Se está muy a gusto.'] },
+  { id: 'texturas', theme: 'Los sentidos', name: 'Tocar y escuchar', prep: 'Ten a mano una chamarra, una cuchara y algo que suene.', steps: [
+    { title: 'Una chamarra suave', ask: '¿Qué te apetece hacer con ella?', clue: 'Sirve cuando hace frío.', ideas: ['Taparme', 'Doblarla'], more: ['Guardarla', 'Sentarme encima'], talk: ['¿Quién tejía en tu casa?', 'Se está muy a gusto.'] },
     { title: 'Sonidos de la casa', ask: '¿Cuál te gusta más?', clue: 'Uno llega de la cocina y otro de la calle.', ideas: ['La lluvia', 'Los pájaros'], more: ['La radio', 'La olla'], talk: ['¿Qué sonaba en tu casa de antes?', 'Es un sonido bonito.'] },
     { title: 'Los colores', ask: '¿Cuál te gusta para vestir?', clue: 'Uno es como el cielo.', ideas: ['Azul', 'Rojo'], more: ['Verde', 'Blanco'], talk: ['¿Qué prenda tienes de ese color?', 'Es un color muy bonito.'] },
   ] },
   { id: 'paseos', theme: 'Recordar el pasado', name: 'Paseos y fiestas', prep: 'Ten a mano una foto o una canción alegre de la familia.', steps: [
     { art: 'playa', title: 'Un día de playa', ask: '¿Qué harías al llegar?', clue: 'Hay agua, arena y una palmera con sombra.', ideas: ['Mojar los pies', 'Buscar sombra'], more: ['Caminar', 'Comer algo'], talk: ['¿Con quién te gustaría ir?', 'Qué buen plan.'] },
-    { art: 'musica', title: 'Música para bailar', ask: '¿Cuál te alegra más?', clue: 'Piensa en una fiesta con baile.', ideas: ['Boleros', 'Rancheras'], more: ['Danzón', 'Cumbia'], talk: ['¿Cantamos un trozo?', 'Qué música tan alegre.'] },
+    { art: 'musica', title: 'Música para bailar', ask: '¿Cuál te alegra más?', clue: 'Una se toca con teclas de madera.', ideas: ['Marimba', 'Boleros'], more: ['Rancheras', 'Cumbia'], talk: ['¿Cantamos un pedacito?', 'Qué música tan alegre.'] },
     { title: 'Carta o llamada', ask: '¿Qué te gusta más recibir?', clue: 'Una se guarda en un cajón. La otra trae la voz.', ideas: ['Una carta', 'Una llamada'], more: ['Una visita', 'Una foto'], talk: ['¿Qué tiene de especial?', 'Siempre alegra el día.'] },
   ] },
   { id: 'oficios', theme: 'Recordar el pasado', name: 'Juegos y oficios', prep: 'Cuenta tú primero algo de tu infancia.', steps: [
-    { title: 'Juegos de la calle', ask: '¿A cuál jugarías hoy?', clue: 'En uno se salta y en otro se corre.', ideas: ['La cuerda', 'La pelota'], more: ['Las canicas', 'El escondite'], talk: ['¿Quién jugaba contigo?', 'Qué juego tan divertido.'] },
+    { title: 'Juegos de la calle', ask: '¿A cuál jugarías hoy?', clue: 'En uno se salta y en otro se corre.', ideas: ['La cuerda', 'La pelota'], more: ['Los cincos', 'El escondite'], talk: ['¿Quién jugaba contigo?', 'Qué juego tan divertido.'] },
     { title: 'Oficios', ask: '¿Cuál te parece más bonito?', clue: 'Uno trabaja con pan y otro con madera.', ideas: ['Hacer pan', 'Coser'], more: ['Carpintería', 'Enseñar'], talk: ['¿Qué se necesita para hacerlo bien?', 'Es un oficio muy bonito.'] },
-    { art: 'pan', title: 'Comida de domingo', ask: '¿Qué no puede faltar en la mesa?', clue: 'Sale caliente del horno.', ideas: ['Pan', 'Sopa'], more: ['Arroz', 'Postre'], talk: ['¿Quién cocinaba?', 'Qué rica comida.'] },
+    { title: 'Comida de domingo', ask: '¿Qué no puede faltar en la mesa?', clue: 'Salen calientes del comal.', ideas: ['Tortillas', 'Caldo'], more: ['Arroz', 'Postre'], talk: ['¿Quién cocinaba?', 'Qué rica comida.'] },
   ] },
   { id: 'refranes', theme: 'Personas y objetos', name: 'Refranes', prep: 'Digan los refranes en voz alta. Si no sale el final, léelo tú.', steps: [
     { title: 'Más vale tarde…', ask: '¿Cómo lo terminarías?', clue: 'El final empieza por «que».', ideas: ['que nunca'], full: 'Más vale tarde que nunca', talk: ['¿Cuándo lo decimos?', 'Un refrán de toda la vida.'] },
@@ -48,8 +48,8 @@ export const sessions: Session[] = [
   ] },
   { id: 'cafe', theme: 'Vida diaria', name: 'Café y mesa', prep: 'Ten a mano tazas y servilletas. El agua caliente la manejas tú.', steps: [
     { art: 'cafe', title: 'Preparamos café', ask: '¿Qué necesitamos?', clue: 'Hace falta algo para servirlo.', ideas: ['Agua', 'Tazas'], more: ['Café', 'Azúcar'], talk: ['¿Y qué hacemos después?', 'Sí, nos hace falta.'] },
-    { title: 'Ponemos la mesa', ask: '¿Qué ponemos para dos?', clue: 'Piensa en lo que usas al merendar.', ideas: ['Servilletas', 'Platos'], more: ['Cucharas', 'Flores'], talk: ['¿Cuántas cosas ponemos?', 'La mesa queda muy bien.'] },
-    { art: 'pan', title: 'Vamos al mercado', ask: '¿Qué compramos?', clue: 'Puede ser algo para merendar.', ideas: ['Pan', 'Fruta'], more: ['Queso', 'Flores'], talk: ['¿Cuánto crees que cuesta?', 'Buena compra.'] },
+    { title: 'Ponemos la mesa', ask: '¿Qué ponemos para dos?', clue: 'Piensa en la hora del cafecito.', ideas: ['Servilletas', 'Platos'], more: ['Cucharas', 'Flores'], talk: ['¿Cuántas cosas ponemos?', 'La mesa queda muy bien.'] },
+    { art: 'pan', title: 'Vamos al mercado', ask: '¿Qué compramos?', clue: 'Puede ser algo para el cafecito.', ideas: ['Pan dulce', 'Fruta'], more: ['Queso', 'Flores'], talk: ['¿Cuánto crees que cuesta?', 'Buena compra.'] },
   ] },
   { id: 'casa', theme: 'Vida diaria', name: 'Cuidar la casa', prep: 'Ten a mano unas toallas para doblar y una planta para regar.', steps: [
     { title: 'Doblamos la ropa', ask: '¿Por dónde empezamos?', clue: 'Unas son grandes y otras pequeñas.', ideas: ['Las toallas', 'Las camisas'], more: ['Los calcetines', 'Las sábanas'], talk: ['¿Dónde la guardamos?', 'Queda muy bien doblado.'] },

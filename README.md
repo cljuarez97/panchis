@@ -32,6 +32,10 @@ pnpm web
 - Los avisos recomiendan hablar con un profesional; no interpretan ni diagnostican.
 - El PIN evita entradas accidentales. No es una medida de seguridad y los datos locales no están cifrados por la app.
 
+## País
+
+Preparada para Guatemala: teléfonos, voz y vocabulario en `src/domain/country.ts` y `src/domain/sessions.ts`. Comprueba los teléfonos antes de cada versión.
+
 ## Pendiente antes de usarla con personas reales
 
 - Revisión clínica de sesiones (`src/domain/sessions.ts`) y umbrales (`src/domain/wellbeing.ts`).
