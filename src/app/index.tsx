@@ -7,10 +7,11 @@ import { useAwake } from '@/state/use-awake';
 import { useNow } from '@/state/use-now';
 import { hush, say } from '@/ui/actions';
 import { CallCarer } from '@/ui/call-button';
-import { BigButton, Scene } from '@/ui/scene';
+import { BigButton, Scene, useCompact } from '@/ui/scene';
 
 export default function Home() {
-  useAwake();
+  // A tablet stays on all day; a phone would run out of battery.
+  useAwake(!useCompact());
   const { data, setUnlocked } = useStore();
   const { moment, title, line } = homeText(data, useNow());
   // Returning to the person's screen always closes the carer area.

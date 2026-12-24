@@ -15,7 +15,7 @@ const links: { href: Href; path: string; label: string }[] = [
 ];
 
 export default function CareLayout() {
-  const { unlocked, storageError } = useStore();
+  const { data, unlocked, storageError } = useStore();
   const path = usePathname();
   if (!unlocked) return <PinScreen />;
   return (
@@ -24,7 +24,7 @@ export default function CareLayout() {
         {links.map(l => (
           <Link key={l.path} href={l.href} replace aria-current={path === l.path ? 'page' : undefined} style={[s.link, path === l.path && s.current]}>{l.label}</Link>
         ))}
-        <Link href="/" replace style={s.link}>Volver a la tableta</Link>
+        <Link href="/" replace style={s.link}>{`Pantalla de ${data.profile?.personName}`}</Link>
       </View>
       {storageError ? <Banner tone="danger">No se han podido guardar los últimos cambios.</Banner> : null}
       <View style={s.content}><Slot /></View>
@@ -52,7 +52,7 @@ function PinScreen() {
             onChangeText={text => { setValue(text); setError(''); }} onSubmitEditing={enter} />
           <Button kind="primary" label="Entrar" onPress={enter} />
           <Button label={byPhone ? 'Usar el PIN' : 'He olvidado el PIN'} onPress={() => { setByPhone(!byPhone); setValue(''); setError(''); }} />
-          <Button label="Volver a la tableta" onPress={() => router.replace('/')} />
+          <Button label={`Volver a la pantalla de ${data.profile?.personName}`} onPress={() => router.replace('/')} />
         </Section>
         <Body soft>Puedes ver o cambiar el PIN en Ajustes.</Body>
       </Page>

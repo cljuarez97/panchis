@@ -7,7 +7,7 @@ export default function Setup() {
   return (
     <Page>
       <Heading level={1}>Preparar Panchis</Heading>
-      <Body>Lo configura quien cuida. Después, esta pantalla se queda en casa con la persona.</Body>
+      <Body>Sirve en celular y en tableta. Lo configura quien cuida; después, deja abierta la pantalla de la persona.</Body>
       {storageError ? <Banner tone="danger">No se pueden guardar datos en este dispositivo.</Banner> : null}
       <Section title="Personas y contacto">
         <ProfileForm submit="Guardar y empezar" onSave={profile => dispatch({ type: 'saveProfile', profile })} />

@@ -24,7 +24,7 @@ export function ProfileForm({ initial = blank, submit, onSave }: { initial?: Pro
     <>
       <Field label="Nombre de la persona a la que cuidas" autoComplete="off" {...field('personName')} />
       <Field label="Tu nombre" autoComplete="given-name" {...field('carerName')} />
-      <Field label="Tu teléfono" keyboardType="phone-pad" autoComplete="tel" hint="El botón de llamada de la tableta marca este número." {...field('carerPhone')} />
+      <Field label="Tu teléfono" keyboardType="phone-pad" autoComplete="tel" hint="Es el número que marca su botón de llamada. Si Panchis está en tu celular, pon el de otro familiar." {...field('carerPhone')} />
       <Field label="Número de emergencias" keyboardType="phone-pad" hint={country.emergency.hint} {...field('emergencyNumber')} />
       <Field label="PIN de 4 cifras" keyboardType="number-pad" maxLength={4} autoComplete="off" hint="Evita entrar por accidente en tu zona. No cifra los datos." {...field('pin')} />
       <Choice label="Apoyo en las sesiones" options={supportLabels} value={form.support} onChange={support => setForm({ ...form, support })} />

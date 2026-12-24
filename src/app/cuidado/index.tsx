@@ -31,9 +31,9 @@ export default function Today() {
             </Item>
           );
         })}
-        <Body soft>La tableta no muestra la medicación. Confírmala tú cuando la hayas visto tomar.</Body>
+        <Body soft>Su pantalla no muestra la medicación. Confírmala tú cuando la hayas visto tomar.</Body>
       </Section>
-      <Section title="Mensaje en la tableta">
+      <Section title={`Mensaje para ${data.profile?.personName}`}>
         <Field label="Una frase corta" value={message} onChangeText={setMessage} maxLength={80} placeholder="Ejemplo: Luis le llama a las 6." hint="Hasta 80 caracteres. De noche no se muestra." />
         <Row>
           <Button kind="primary" label="Mostrar mensaje" onPress={() => dispatch({ type: 'setMessage', message })} />

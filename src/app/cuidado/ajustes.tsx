@@ -60,7 +60,7 @@ function RoutineForm() {
   };
   return (
     <>
-      <Field label="Qué añadir" value={name} onChangeText={setName} error={errors.name} placeholder="Ejemplo: Hora de almorzar" hint="Las comidas y actividades se leen en la tableta tal como las escribas." maxLength={60} />
+      <Field label="Qué añadir" value={name} onChangeText={setName} error={errors.name} placeholder="Ejemplo: Hora de almorzar" hint="Las comidas y actividades se leen en su pantalla tal como las escribas." maxLength={60} />
       <Field label="Hora" value={time} onChangeText={setTime} error={errors.time} placeholder="Ejemplo: 14:30" maxLength={5} />
       <Choice label="Tipo" options={kindLabels} value={kind} onChange={setKind} />
       <Button label="Añadir a la rutina" onPress={add} />

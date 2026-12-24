@@ -7,7 +7,7 @@ import { minutesOf, momentOf } from '@/domain/dates';
 import { cardLook, deck, initialPairs, pairsText, tapCard, type PairLook } from '@/domain/pairs';
 import { useNow } from '@/state/use-now';
 import { CallCarer } from '@/ui/call-button';
-import { BigButton, Scene } from '@/ui/scene';
+import { BigButton, Scene, useCompact } from '@/ui/scene';
 
 const pictures = { Flor: require('@/assets/art/carta-flor.svg'), Sol: require('@/assets/art/carta-sol.svg'), Casa: require('@/assets/art/carta-casa.svg') };
 const notes: Record<PairLook, string> = { joined: ', ya están juntas', chosen: ', elegida', near: ', es su pareja', plain: '' };
@@ -15,6 +15,7 @@ const notes: Record<PairLook, string> = { joined: ', ya están juntas', chosen: 
 export default function FreePlay() {
   const moment = momentOf(minutesOf(useNow()));
   const [state, setState] = useState(initialPairs);
+  const compact = useCompact();
   const done = state.joined.length === 3;
   const { title, line } = pairsText(state);
   return (
@@ -23,8 +24,8 @@ export default function FreePlay() {
         {deck.map((name, i) => {
           const look = cardLook(state, i);
           return (
-            <Pressable key={i} role="button" aria-label={name + notes[look]} onPress={() => setState(tapCard(state, i))} style={[s.card, s[look]]}>
-              <Image source={pictures[name]} style={s.picture} contentFit="contain" aria-hidden />
+            <Pressable key={i} role="button" aria-label={name + notes[look]} onPress={() => setState(tapCard(state, i))} style={[s.card, compact && s.cardCompact, s[look]]}>
+              <Image source={pictures[name]} style={compact ? s.pictureCompact : s.picture} contentFit="contain" aria-hidden />
               <Text style={s.name}>{name}</Text>
             </Pressable>
           );
@@ -41,7 +42,9 @@ export default function FreePlay() {
 const s = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   card: { flexGrow: 1, flexBasis: '30%', backgroundColor: '#fff', borderRadius: 16, borderWidth: 5, padding: 8, alignItems: 'center' },
-  picture: { width: '80%', aspectRatio: 1 },
+  cardCompact: { padding: 2, borderWidth: 4 },
+  picture: { width: '70%', aspectRatio: 1 },
+  pictureCompact: { width: 52, height: 52 },
   name: { fontSize: 20, lineHeight: 28, fontWeight: '700', color: '#14251f' },
   plain: { borderColor: '#fff' },
   chosen: { borderColor: '#14251f' },

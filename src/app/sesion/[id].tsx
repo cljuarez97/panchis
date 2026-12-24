@@ -1,6 +1,6 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useReducer, useState } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { dateKey, minutesOf, momentOf } from '@/domain/dates';
 import { initialSession, isFarewell, sessionReducer, sessions, sessionView, type Session } from '@/domain/sessions';
@@ -36,9 +36,11 @@ export function SessionScreen({ session }: { session: Session }) {
     router.replace({ pathname: '/cuidado/valorar', params: { sesion: logId } });
   };
   return (
-    <Scene moment={moment} title={view.title} line={view.line} picture={view.art} board={
+    <Scene moment={moment} title={view.title} line={view.line} picture={view.art} crowded={view.ideas.length > 2} board={
       <View style={{ gap: 12 }}>
-        {view.ideas.map(idea => <BigButton key={idea} moment={moment} look="card" label={idea} onPress={() => act({ type: 'pick', idea })} />)}
+        <View style={s.ideas}>
+          {view.ideas.map(idea => <View key={idea} style={s.idea}><BigButton moment={moment} look="card" label={idea} onPress={() => act({ type: 'pick', idea })} /></View>)}
+        </View>
         {view.help ? <BigButton moment={moment} look="card" label={view.help} onPress={() => act({ type: 'help' })} /> : null}
         <BigButton moment={moment} label={view.next} onPress={next} />
       </View>
@@ -48,3 +50,8 @@ export function SessionScreen({ session }: { session: Session }) {
     </Scene>
   );
 }
+
+const s = StyleSheet.create({
+  ideas: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  idea: { flexGrow: 1, flexBasis: '45%' },
+});
