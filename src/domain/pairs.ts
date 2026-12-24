@@ -17,3 +17,9 @@ export function cardLook(state: PairsState, index: number): PairLook {
   if (state.chosen === index) return 'chosen';
   return state.chosen !== null && deck[state.chosen] === deck[index] ? 'near' : 'plain';
 }
+
+export function pairsText(state: PairsState): { title: string; line: string } {
+  if (state.joined.length === 3) return { title: 'Todas están juntas', line: 'Qué bonitas quedaron.' };
+  if (state.chosen === null) return { title: 'Juntamos las iguales', line: 'Toque la que más le guste.' };
+  return { title: deck[state.chosen], line: 'La otra tiene el borde de rayas.' };
+}

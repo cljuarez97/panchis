@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { minutesOf, momentOf } from '@/domain/dates';
-import { cardLook, deck, initialPairs, tapCard, type PairLook } from '@/domain/pairs';
+import { cardLook, deck, initialPairs, pairsText, tapCard, type PairLook } from '@/domain/pairs';
 import { useNow } from '@/state/use-now';
 import { CallCarer } from '@/ui/call-button';
 import { BigButton, Scene } from '@/ui/scene';
@@ -16,8 +16,7 @@ export default function FreePlay() {
   const moment = momentOf(minutesOf(useNow()));
   const [state, setState] = useState(initialPairs);
   const done = state.joined.length === 3;
-  const title = done ? 'Todas están juntas' : state.chosen === null ? 'Juntamos las iguales' : deck[state.chosen];
-  const line = done ? 'Qué bonitas quedaron.' : state.chosen === null ? 'Toca la que más te guste.' : 'La otra tiene el borde de rayas.';
+  const { title, line } = pairsText(state);
   return (
     <Scene moment={moment} title={title} line={line} board={
       <View style={s.grid}>

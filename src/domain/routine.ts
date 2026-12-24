@@ -18,12 +18,12 @@ const parts: Record<Moment, string> = { manana: 'por la mañana', comida: 'a med
 /** What the person sees at home. Medication is never shown: only the carer handles and confirms it. */
 export function homeText(data: AppData, now: Date): { moment: Moment; title: string; line: string } {
   const moment = momentOf(minutesOf(now));
-  if (moment === 'noche') return { moment, title: greetings.noche, line: 'Estás en casa. Puedes descansar.' };
+  if (moment === 'noche') return { moment, title: greetings.noche, line: 'Está en casa. Puede descansar.' };
   const current = data.routine.find(i => i.kind !== 'medicacion' && routineStatus(i, data.routineLog, now) === 'ahora');
   if (current) return { moment, title: current.name, line: 'Es un buen momento.' };
   return {
     moment,
     title: `${greetings[moment]}, ${data.profile?.personName ?? ''}`,
-    line: data.message || `Es ${weekday(now)} ${parts[moment]}. Estás en casa.`,
+    line: data.message || `Es ${weekday(now)} ${parts[moment]}. Está en casa.`,
   };
 }

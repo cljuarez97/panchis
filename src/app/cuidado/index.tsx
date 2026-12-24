@@ -34,7 +34,7 @@ export default function Today() {
         <Body soft>La tableta no muestra la medicación. Confírmala tú cuando la hayas visto tomar.</Body>
       </Section>
       <Section title="Mensaje en la tableta">
-        <Field label="Una frase corta" value={message} onChangeText={setMessage} maxLength={80} placeholder="Ejemplo: Luis te llama a las 6." hint="Hasta 80 caracteres. De noche no se muestra." />
+        <Field label="Una frase corta" value={message} onChangeText={setMessage} maxLength={80} placeholder="Ejemplo: Luis le llama a las 6." hint="Hasta 80 caracteres. De noche no se muestra." />
         <Row>
           <Button kind="primary" label="Mostrar mensaje" onPress={() => dispatch({ type: 'setMessage', message })} />
           {data.message ? <Button label="Quitar mensaje" onPress={() => { setMessage(''); dispatch({ type: 'setMessage', message: '' }); }} /> : null}

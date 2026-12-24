@@ -30,6 +30,7 @@ pnpm web
 ## Reglas del producto
 
 - La tableta nunca muestra la medicación; solo la confirma quien cuida.
+- A la persona se le habla de usted; a quien cuida, de tú.
 - Ninguna respuesta es incorrecta. No hay puntos, tiempo ni niveles perdidos.
 - Los avisos recomiendan hablar con un profesional; no interpretan ni diagnostican.
 - El PIN evita entradas accidentales. No es una medida de seguridad y los datos locales no están cifrados por la app.

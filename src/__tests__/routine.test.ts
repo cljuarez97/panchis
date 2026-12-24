@@ -21,10 +21,10 @@ test('the home screen never mentions medication', () => {
   expect(`${text.title} ${text.line}`).not.toContain('Pastilla');
 });
 test('the home screen shows what is due now, then the message', () => {
-  const d = data({ routine: [pill, lunch], message: 'Luis te llama a las 6.' });
+  const d = data({ routine: [pill, lunch], message: 'Luis le llama a las 6.' });
   expect(homeText(d, at(14, 5)).title).toBe('Hora de comer');
-  expect(homeText(d, at(10)).line).toBe('Luis te llama a las 6.');
+  expect(homeText(d, at(10)).line).toBe('Luis le llama a las 6.');
 });
 test('at night it stays calm and hides messages', () => {
-  expect(homeText(data({ message: 'Hola' }), at(2))).toEqual({ moment: 'noche', title: 'Es de noche', line: 'Estás en casa. Puedes descansar.' });
+  expect(homeText(data({ message: 'Hola' }), at(2))).toEqual({ moment: 'noche', title: 'Es de noche', line: 'Está en casa. Puede descansar.' });
 });
