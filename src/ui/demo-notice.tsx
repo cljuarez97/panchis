@@ -8,12 +8,12 @@ export function DemoNotice() {
   if (process.env.EXPO_PUBLIC_DEMO !== '1') return null;
   return (
     <SafeAreaView edges={['top']} style={s.strip}>
-      <Text role="note" style={s.text}>Demo en desarrollo. Usa datos inventados. No sustituye la atención médica.</Text>
+      <Text role="note" style={s.text}>Demo con datos inventados. No sustituye la atención médica.</Text>
     </SafeAreaView>
   );
 }
 
 const s = StyleSheet.create({
-  strip: { backgroundColor: colors.warnTint, paddingHorizontal: 16, paddingVertical: 8 },
-  text: { fontSize: 15, lineHeight: 21, color: colors.warn, textAlign: 'center' },
+  strip: { backgroundColor: colors.warnTint, paddingHorizontal: 16, paddingVertical: 6 },
+  text: { fontSize: 14, lineHeight: 20, color: colors.warn, textAlign: 'center' },
 });
