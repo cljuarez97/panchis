@@ -37,6 +37,7 @@ pnpm web
 - La copia de seguridad es un archivo cifrado con la contraseña de quien cuida (AES-256-GCM, PBKDF2). Sin esa contraseña no se puede abrir. Por ahora solo existe en la versión web.
 - Los recuerdos se muestran con su fecha y las fotos con su nombre: nunca se pregunta "¿quién es?". Quien cuida puede ocultar los que causen tristeza.
 - Los avisos no muestran medicación, recuerdos ni datos de salud, porque se leen con la pantalla bloqueada.
+- La voz es la del dispositivo y nunca una en línea, para que los recuerdos no salgan de él. El tono alegre es moderado: una voz aguda o infantil resulta condescendiente.
 - El PIN evita entradas accidentales. No es una medida de seguridad y los datos locales no están cifrados por la app.
 
 ## Avisos diarios

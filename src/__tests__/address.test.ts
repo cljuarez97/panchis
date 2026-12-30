@@ -1,4 +1,5 @@
 import { memoryCards, promptClue, prompts } from '@/domain/memories';
+import { cheers } from '@/domain/voice';
 import { initialPairs, pairsText } from '@/domain/pairs';
 import { reminderPlan } from '@/domain/reminders';
 import { homeText } from '@/domain/routine';
@@ -12,7 +13,7 @@ const informal = /(?<![\p{L}])(tú|tu|tus|te|ti|contigo|vos|tuy[oa]s?|estás|pue
 const now = (hour: number) => new Date(2026, 11, 23, hour);
 const told = data({ memories: ['2025-01-02', '2026-12-22', '2026-12-23'].map(date => ({ id: date, date, text: 'Fui al mercado', hidden: false })), reminders: { diary: true, diaryTime: 1140, memory: true, routine: true } });
 const spoken: string[] = [
-  ...prompts, promptClue, ...memoryCards(told, '2026-12-23').map(c => c.title), ...reminderPlan(told, '2026-12-23').flatMap(r => [r.title, r.body]),
+  ...cheers, ...prompts, promptClue, ...memoryCards(told, '2026-12-23').map(c => c.title), ...reminderPlan(told, '2026-12-23').flatMap(r => [r.title, r.body]),
   ...[2, 9, 13, 17].flatMap(h => Object.values(homeText(data(), now(h)))),
   ...[initialPairs, { chosen: 0, joined: [] }, { chosen: null, joined: ['Flor', 'Sol', 'Casa'] as ('Flor' | 'Sol' | 'Casa')[] }].flatMap(s => Object.values(pairsText(s))),
   ...sessions.flatMap(session => [0, session.steps.length + 1].flatMap(step => {

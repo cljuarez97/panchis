@@ -36,14 +36,14 @@ test('other files are rejected', async () => {
 });
 test('a backup made before photos existed still opens', async () => {
   // Written by the first released version, with format 1.
-  const { memories, album, reminders, ...old } = full;
+  const { memories, album, reminders, voice, ...old } = full;
   const salt = new Uint8Array(16).fill(7), iv = new Uint8Array(12).fill(9);
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode('clave de prueba'), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600_000 }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
   const locked = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(old)));
   const text = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
   const file = JSON.stringify({ app: 'panchis', format: 1, salt: text(salt), iv: text(iv), data: text(new Uint8Array(locked)) });
-  expect(await openBackup(file, 'clave de prueba')).toEqual({ ok: true, data: { ...old, memories, album, reminders }, photos: {} });
+  expect(await openBackup(file, 'clave de prueba')).toEqual({ ok: true, data: { ...old, memories, album, reminders, voice }, photos: {} });
 });
 test('photos with an unsafe name or type are rejected', async () => {
   for (const bad of [{ '../x': photos['abc-123'] }, { abc: 'data:text/html;base64,AAAA' }] as Photos[]) expect(await openBackup(await lockBackup(full, bad, password), password)).toEqual({ ok: false, problem: 'file' });

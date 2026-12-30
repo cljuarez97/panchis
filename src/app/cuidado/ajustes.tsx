@@ -8,6 +8,7 @@ import { newId } from '@/domain/ids';
 import { BackupSection, RestoreSection } from '@/ui/backup';
 import { Banner, Body, Button, Choice, Field, Heading, Item, Page, Row, Section } from '@/ui/kit';
 import { RemindersSection } from '@/ui/reminders';
+import { VoiceSection } from '@/ui/voice';
 import { ProfileForm } from '@/ui/profile-form';
 
 export default function Settings() {
@@ -26,6 +27,7 @@ export default function Settings() {
         <RoutineForm />
       </Section>
       <RemindersSection />
+      <VoiceSection />
       <Section title="Personas y contacto">
         {data.profile ? <ProfileForm initial={data.profile} submit="Guardar cambios" onSave={profile => { dispatch({ type: 'saveProfile', profile }); setSavedProfile(true); }} /> : null}
         {savedProfile ? <Banner tone="ok">Cambios guardados.</Banner> : null}

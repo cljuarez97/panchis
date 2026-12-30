@@ -45,6 +45,8 @@ export const personSchema = z.object({
 });
 export const memorySchema = z.object({ id: z.string().min(1), date: day, text: z.string().trim().min(1).max(280), hidden: z.boolean() });
 export const remindersSchema = z.object({ diary: z.boolean(), diaryTime: z.number().int().min(0).max(1439), memory: z.boolean(), routine: z.boolean() });
+export const voiceSchema = z.object({ style: z.enum(['alegre', 'serena']), id: z.string().max(300).nullable() });
+const defaultVoice = { style: 'alegre' as const, id: null };
 const defaultReminders = { diary: true, diaryTime: 19 * 60, memory: true, routine: false };
 
 export const appDataSchema = z.object({
@@ -60,6 +62,7 @@ export const appDataSchema = z.object({
   memories: z.array(memorySchema).default([]),
   album: z.array(personSchema).default([]),
   reminders: remindersSchema.default(defaultReminders),
+  voice: voiceSchema.default(defaultVoice),
 });
 
 export type Support = z.infer<typeof supportSchema>;
@@ -75,6 +78,8 @@ export type Wellbeing = z.infer<typeof wellbeingSchema>;
 export type Person = z.infer<typeof personSchema>;
 export type Memory = z.infer<typeof memorySchema>;
 export type Reminders = z.infer<typeof remindersSchema>;
+export type VoiceSettings = z.infer<typeof voiceSchema>;
+export type VoiceStyle = VoiceSettings['style'];
 export type AppData = z.infer<typeof appDataSchema>;
 
 export const moodLabels: Record<Mood, string> = { alegria: 'Alegría', calma: 'Calma', tristeza: 'Tristeza', inquietud: 'Inquietud', enfado: 'Enfado' };
@@ -84,5 +89,5 @@ export const fitLabels: Record<Fit, string> = { facil: 'Muy fácil', adecuada: '
 export const kindLabels: Record<RoutineKind, string> = { medicacion: 'Medicación', comida: 'Comida', actividad: 'Actividad' };
 
 export const emptyData: AppData = {
-  version: 1, profile: null, routine: [], routineLog: [], wellbeing: [], carerChecks: [], sessions: [], message: '', lastBackup: null, memories: [], album: [], reminders: defaultReminders,
+  version: 1, profile: null, routine: [], routineLog: [], wellbeing: [], carerChecks: [], sessions: [], message: '', lastBackup: null, memories: [], album: [], reminders: defaultReminders, voice: defaultVoice,
 };
