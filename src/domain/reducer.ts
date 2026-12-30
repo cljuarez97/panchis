@@ -11,6 +11,7 @@ export type Action =
   | { type: 'saveCarerCheck'; date: string; state: CarerState }
   | { type: 'completeSession'; id: string; sessionId: string; date: string }
   | { type: 'rateSession'; id: string; mood: Mood; fit: Fit }
+  | { type: 'backedUp'; date: string }
   | { type: 'eraseAll' };
 
 const byDate = (a: { date: string }, b: { date: string }) => a.date.localeCompare(b.date);
@@ -46,6 +47,8 @@ export function reducer(data: AppData, action: Action): AppData {
       return { ...data, sessions: [...data.sessions, { id: action.id, sessionId: action.sessionId, date: action.date, mood: null, fit: null }] };
     case 'rateSession':
       return { ...data, sessions: data.sessions.map(s => (s.id === action.id ? { ...s, mood: action.mood, fit: action.fit } : s)) };
+    case 'backedUp':
+      return { ...data, lastBackup: action.date };
     case 'eraseAll':
       return { ...emptyData };
   }

@@ -7,6 +7,7 @@ export const moodSchema = z.enum(['alegria', 'calma', 'tristeza', 'inquietud', '
 export const levelSchema = z.enum(['bien', 'regular', 'mal']);
 export const carerStateSchema = z.enum(['bien', 'cansancio', 'desborde']);
 export const fitSchema = z.enum(['facil', 'adecuada', 'dificil']);
+export const textSizeSchema = z.enum(['normal', 'grande']);
 export const kindSchema = z.enum(['medicacion', 'comida', 'actividad']);
 
 export const profileSchema = z.object({
@@ -16,6 +17,8 @@ export const profileSchema = z.object({
   emergencyNumber: z.string().trim().regex(/^\d{2,6}$/, 'Escribe el número de emergencias de tu país.'),
   pin: z.string().regex(/^\d{4}$/, 'El PIN debe tener 4 cifras.'),
   support: supportSchema,
+  // Fields added after the first release need a default, or data saved before them would be rejected.
+  textSize: textSizeSchema.default('normal'),
 });
 
 export const routineItemSchema = z.object({
@@ -42,6 +45,7 @@ export const appDataSchema = z.object({
   carerChecks: z.array(z.object({ date: day, state: carerStateSchema })),
   sessions: z.array(z.object({ id: z.string(), sessionId: z.string(), date: day, mood: moodSchema.nullable(), fit: fitSchema.nullable() })),
   message: z.string().max(80),
+  lastBackup: day.nullable().default(null),
 });
 
 export type Support = z.infer<typeof supportSchema>;
@@ -49,6 +53,7 @@ export type Mood = z.infer<typeof moodSchema>;
 export type Level = z.infer<typeof levelSchema>;
 export type CarerState = z.infer<typeof carerStateSchema>;
 export type Fit = z.infer<typeof fitSchema>;
+export type TextSize = z.infer<typeof textSizeSchema>;
 export type RoutineKind = z.infer<typeof kindSchema>;
 export type Profile = z.infer<typeof profileSchema>;
 export type RoutineItem = z.infer<typeof routineItemSchema>;
@@ -62,5 +67,5 @@ export const fitLabels: Record<Fit, string> = { facil: 'Muy fácil', adecuada: '
 export const kindLabels: Record<RoutineKind, string> = { medicacion: 'Medicación', comida: 'Comida', actividad: 'Actividad' };
 
 export const emptyData: AppData = {
-  version: 1, profile: null, routine: [], routineLog: [], wellbeing: [], carerChecks: [], sessions: [], message: '',
+  version: 1, profile: null, routine: [], routineLog: [], wellbeing: [], carerChecks: [], sessions: [], message: '', lastBackup: null,
 };

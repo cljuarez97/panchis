@@ -14,6 +14,12 @@ test('data survives a round trip', async () => {
   await saveData(d);
   expect(await loadData()).toEqual(d);
 });
+test('data saved before text size and backups existed is still read', async () => {
+  const { textSize, ...oldProfile } = profile;
+  const { lastBackup, ...old } = data({ wellbeing: [day('2026-12-23')] });
+  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify({ ...old, profile: oldProfile }));
+  expect(await loadData()).toEqual({ ...old, profile: { ...oldProfile, textSize }, lastBackup });
+});
 test('unreadable data is kept aside', async () => {
   await AsyncStorage.setItem(STORAGE_KEY, '{"version":9}');
   expect(await loadData()).toBe(emptyData);

@@ -3,9 +3,11 @@ import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { isCompact, sceneLayout } from '@/domain/layout';
+import { isCompact, isShort, sceneLayout, textScale } from '@/domain/layout';
 import type { Moment } from '@/domain/dates';
 import type { ArtName } from '@/domain/sessions';
+
+import { useStore } from '@/state/store';
 
 import { scenes } from './theme';
 
@@ -20,6 +22,18 @@ export function useCompact() {
   return isCompact(width, height);
 }
 
+/** Text size chosen by the carer. Browsers ignore the phone's own text setting, so the app needs one. */
+export function useTextScale() {
+  const { width, height } = useWindowDimensions();
+  return textScale(width, height, useStore().data.profile?.textSize === 'grande');
+}
+export const scaled = (fontSize: number, lineHeight: number, scale: number) => ({ fontSize: fontSize * scale, lineHeight: Math.round(lineHeight * scale) });
+
+export function useShort() {
+  const { width, height } = useWindowDimensions();
+  return isShort(width, height);
+}
+
 type Props = {
   moment: Moment; title: string; line: string; picture?: ArtName | 'noche'; board?: ReactNode;
   /** The board needs the room: on phones the picture gives way to it. */
@@ -30,16 +44,18 @@ type Props = {
 /** Full-screen layout for the person: one sentence, one picture or activity, and large buttons always in sight. */
 export function Scene({ moment, title, line, picture, board, crowded, children }: Props) {
   const { width, height } = useWindowDimensions();
-  const { compact, columns, pictureHeight } = sceneLayout(width, height, { board: !!board, crowded: !!crowded });
+  const scale = useTextScale();
+  const { compact, columns, pictureHeight } = sceneLayout(width, height, { board: !!board, crowded: !!crowded, large: scale > 1 });
   const { bg, fg } = scenes[moment];
+  const short = isShort(width, height);
   const pad = compact ? 16 : 40;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: bg }}>
       <View role="main" style={s.main}>
-        <ScrollView style={s.fill} contentContainerStyle={[s.top, { padding: pad, gap: compact ? 14 : 32 }, columns && s.topColumns]}>
+        <ScrollView style={s.fill} contentContainerStyle={[s.top, { padding: pad, gap: compact ? 14 : 32 }, short && s.topShort, columns && s.topColumns]}>
           <View aria-live="polite" style={columns ? s.half : undefined}>
-            <Text role="heading" aria-level={1} style={[s.title, compact && s.titleCompact, { color: fg }]}>{title}</Text>
-            <Text style={[s.line, compact && s.lineCompact, { color: fg }]}>{line}</Text>
+            <Text role="heading" aria-level={1} style={[s.title, compact ? scaled(32, 38, scale) : scaled(58, 64, scale), { color: fg }]}>{title}</Text>
+            <Text style={[s.line, compact ? [scaled(21, 28, scale), s.lineCompact] : scaled(33, 43, scale), { color: fg }]}>{line}</Text>
           </View>
           {(picture && pictureHeight) || board ? (
             <View style={[s.board, columns && s.half]}>
@@ -57,14 +73,17 @@ export function Scene({ moment, title, line, picture, board, crowded, children }
 type BigProps = { label: string; onPress: () => void; moment: Moment; look?: 'solid' | 'outline' | 'card' | 'quiet' };
 export function BigButton({ label, onPress, moment, look = 'outline' }: BigProps) {
   const compact = useCompact();
+  const short = useShort();
+  const scale = useTextScale();
+  const size = look === 'quiet' ? scaled(17, 24, scale) : compact ? scaled(20, 26, scale) : scaled(25, 32, scale);
   const { bg, fg } = scenes[moment];
   const box = {
     solid: { backgroundColor: fg, borderColor: fg }, outline: { borderColor: fg },
     card: { backgroundColor: '#fff', borderColor: '#fff' }, quiet: { borderColor: 'transparent' },
   }[look];
   return (
-    <Pressable role="button" onPress={onPress} style={({ pressed }) => [s.big, compact && s.bigCompact, look === 'quiet' && s.quiet, box, pressed && { opacity: 0.8 }]}>
-      <Text maxFontSizeMultiplier={1.4} style={[s.bigText, compact && s.bigTextCompact, look === 'quiet' && s.quietText, { color: look === 'solid' ? bg : look === 'card' ? '#14251f' : fg }]}>{label}</Text>
+    <Pressable role="button" onPress={onPress} style={({ pressed }) => [s.big, compact && s.bigCompact, short && s.bigShort, look === 'quiet' && s.quiet, box, pressed && { opacity: 0.8 }]}>
+      <Text maxFontSizeMultiplier={1.4 / scale} style={[s.bigText, size, look === 'quiet' && s.quietText, { color: look === 'solid' ? bg : look === 'card' ? '#14251f' : fg }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -73,19 +92,19 @@ const s = StyleSheet.create({
   fill: { flex: 1 },
   main: { flex: 1, width: '100%', maxWidth: 1200, alignSelf: 'center' },
   top: { flexGrow: 1 },
+  topShort: { paddingVertical: 8, gap: 8 },
   topColumns: { flexDirection: 'row', alignItems: 'center' },
   half: { flex: 1 },
-  title: { fontSize: 58, lineHeight: 64, fontWeight: '700' },
-  titleCompact: { fontSize: 32, lineHeight: 38 },
-  line: { fontSize: 33, lineHeight: 43, marginTop: 14 },
-  lineCompact: { fontSize: 21, lineHeight: 28, marginTop: 8 },
+  title: { fontWeight: '700' },
+  line: { marginTop: 14 },
+  lineCompact: { marginTop: 8 },
   board: { gap: 12 },
   picture: { width: '100%', borderRadius: 20, overflow: 'hidden' },
   bar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', paddingTop: 8 },
   big: { minHeight: 80, justifyContent: 'center', paddingHorizontal: 28, paddingVertical: 14, borderRadius: 20, borderWidth: 3 },
   bigCompact: { minHeight: 58, flexGrow: 1, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 16 },
-  bigText: { fontSize: 25, lineHeight: 32, fontWeight: '700', textAlign: 'center' },
-  bigTextCompact: { fontSize: 20, lineHeight: 26 },
+  bigShort: { minHeight: 52, paddingVertical: 6 },
+  bigText: { fontWeight: '700', textAlign: 'center' },
   quiet: { minHeight: 48, paddingHorizontal: 8, paddingVertical: 8 },
-  quietText: { fontSize: 17, lineHeight: 24, fontWeight: '400', textDecorationLine: 'underline' },
+  quietText: { fontWeight: '400', textDecorationLine: 'underline' },
 });

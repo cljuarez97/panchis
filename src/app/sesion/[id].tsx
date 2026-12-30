@@ -8,7 +8,7 @@ import { useStore } from '@/state/store';
 import { useNow } from '@/state/use-now';
 import { newId } from '@/ui/actions';
 import { CallCarer } from '@/ui/call-button';
-import { BigButton, Scene } from '@/ui/scene';
+import { BigButton, Scene, useShort } from '@/ui/scene';
 
 export function generateStaticParams() {
   return sessions.map(({ id }) => ({ id }));
@@ -23,6 +23,7 @@ export default function SessionRoute() {
 export function SessionScreen({ session }: { session: Session }) {
   const { data, dispatch } = useStore();
   const now = useNow();
+  const gap = useShort() ? 8 : 12;
   const [logId] = useState(newId);
   const [state, act] = useReducer(sessionReducer(session), initialSession);
   if (!data.profile) return null;
@@ -37,8 +38,8 @@ export function SessionScreen({ session }: { session: Session }) {
   };
   return (
     <Scene moment={moment} title={view.title} line={view.line} picture={view.art} crowded={view.ideas.length > 2} board={
-      <View style={{ gap: 12 }}>
-        <View style={s.ideas}>
+      <View style={{ gap }}>
+        <View style={[s.ideas, { gap }]}>
           {view.ideas.map(idea => <View key={idea} style={s.idea}><BigButton moment={moment} look="card" label={idea} onPress={() => act({ type: 'pick', idea })} /></View>)}
         </View>
         {view.help ? <BigButton moment={moment} look="card" label={view.help} onPress={() => act({ type: 'help' })} /> : null}
@@ -52,6 +53,6 @@ export function SessionScreen({ session }: { session: Session }) {
 }
 
 const s = StyleSheet.create({
-  ideas: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  ideas: { flexDirection: 'row', flexWrap: 'wrap' },
   idea: { flexGrow: 1, flexBasis: '45%' },
 });

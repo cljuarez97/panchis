@@ -1,4 +1,4 @@
-import { isCompact, sceneLayout } from '@/domain/layout';
+import { isCompact, sceneLayout, textScale } from '@/domain/layout';
 
 const none = { board: false, crowded: false };
 
@@ -13,6 +13,17 @@ test('on phones the picture gives way when the activity needs the room', () => {
   expect(sceneLayout(740, 360, { board: true, crowded: false }).pictureHeight).toBe(0);
   expect(sceneLayout(320, 568, { board: true, crowded: false }).pictureHeight).toBe(0);
   expect(sceneLayout(1024, 768, { board: true, crowded: true }).pictureHeight).toBeGreaterThan(0);
+});
+test('large text takes the room of the picture', () => {
+  expect(sceneLayout(360, 640, { board: true, crowded: false, large: true }).pictureHeight).toBe(0);
+  expect(sceneLayout(360, 640, { ...none, large: true }).pictureHeight).toBeLessThan(sceneLayout(360, 640, none).pictureHeight);
+});
+test('large text grows less on short phones', () => {
+  expect(textScale(360, 640, false)).toBe(1);
+  expect(textScale(360, 640, true)).toBe(1.25);
+  expect(textScale(1024, 768, true)).toBe(1.25);
+  expect(textScale(320, 568, true)).toBe(textScale(640, 360, true));
+  expect(textScale(640, 360, true)).toBeLessThan(1.25);
 });
 test('on phones the picture is larger when it is alone', () => {
   expect(sceneLayout(360, 640, none).pictureHeight).toBeGreaterThan(sceneLayout(360, 640, { board: true, crowded: false }).pictureHeight);

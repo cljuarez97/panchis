@@ -1,17 +1,18 @@
 import { useState } from 'react';
 
 import { country } from '@/domain/country';
-import { profileSchema, type Profile, type Support } from '@/domain/model';
+import { profileSchema, type Profile, type Support, type TextSize } from '@/domain/model';
 
 import { Body, Button, Choice, Field } from './kit';
 
-const blank: Profile = { personName: '', carerName: '', carerPhone: '', emergencyNumber: country.emergency.number, pin: '', support: 'moderado' };
+const blank: Profile = { personName: '', carerName: '', carerPhone: '', emergencyNumber: country.emergency.number, pin: '', support: 'moderado', textSize: 'normal' };
 const supportLabels: Record<Support, string> = { leve: 'Leve', moderado: 'Moderado' };
+const textLabels: Record<TextSize, string> = { normal: 'Normal', grande: 'Grande' };
 
 export function ProfileForm({ initial = blank, submit, onSave }: { initial?: Profile; submit: string; onSave: (profile: Profile) => void }) {
   const [form, setForm] = useState(initial);
   const [errors, setErrors] = useState<Partial<Record<keyof Profile, string>>>({});
-  const field = (key: Exclude<keyof Profile, 'support'>) => ({
+  const field = (key: Exclude<keyof Profile, 'support' | 'textSize'>) => ({
     value: form[key], error: errors[key],
     onChangeText: (text: string) => { setForm({ ...form, [key]: text }); setErrors({ ...errors, [key]: undefined }); },
   });
@@ -29,6 +30,7 @@ export function ProfileForm({ initial = blank, submit, onSave }: { initial?: Pro
       <Field label="PIN de 4 cifras" keyboardType="number-pad" maxLength={4} autoComplete="off" hint="Evita entrar por accidente en tu zona. No cifra los datos." {...field('pin')} />
       <Choice label="Apoyo en las sesiones" options={supportLabels} value={form.support} onChange={support => setForm({ ...form, support })} />
       <Body soft>Leve: pregunta abierta, luego pista e ideas. Moderado: frases cortas e ideas a la vista.</Body>
+      <Choice label="Tamaño de letra en su pantalla" options={textLabels} value={form.textSize} onChange={textSize => setForm({ ...form, textSize })} />
       <Button kind="primary" label={submit} onPress={save} />
     </>
   );
