@@ -34,6 +34,7 @@ pnpm web
 - Ninguna respuesta es incorrecta. No hay puntos, tiempo ni niveles perdidos.
 - Los avisos recomiendan hablar con un profesional; no interpretan ni diagnostican.
 - En celular y en tableta, la persona nunca tiene que desplazarse para encontrar un botón.
+- La copia de seguridad es un archivo cifrado con la contraseña de quien cuida (AES-256-GCM, PBKDF2). Sin esa contraseña no se puede abrir. Por ahora solo existe en la versión web.
 - El PIN evita entradas accidentales. No es una medida de seguridad y los datos locales no están cifrados por la app.
 
 ## País

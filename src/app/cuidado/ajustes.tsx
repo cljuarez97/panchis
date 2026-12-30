@@ -1,9 +1,11 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { formatTime, parseTime } from '@/domain/dates';
 import { kindLabels, routineItemSchema, type RoutineKind } from '@/domain/model';
 import { useStore } from '@/state/store';
 import { newId } from '@/ui/actions';
+import { BackupSection, RestoreSection } from '@/ui/backup';
 import { Banner, Body, Button, Choice, Field, Heading, Item, Page, Row, Section } from '@/ui/kit';
 import { ProfileForm } from '@/ui/profile-form';
 
@@ -26,6 +28,8 @@ export default function Settings() {
         {data.profile ? <ProfileForm initial={data.profile} submit="Guardar cambios" onSave={profile => { dispatch({ type: 'saveProfile', profile }); setSavedProfile(true); }} /> : null}
         {savedProfile ? <Banner tone="ok">Cambios guardados.</Banner> : null}
       </Section>
+      <BackupSection />
+      <RestoreSection onRestored={() => router.replace('/')} />
       <Section title="Privacidad">
         <Body>Los datos se guardan solo en este dispositivo, sin cifrado propio de la app. Protégelo con código de bloqueo.</Body>
         {erasing ? (
