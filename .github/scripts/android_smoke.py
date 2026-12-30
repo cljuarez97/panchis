@@ -26,7 +26,7 @@ def label(node):
     return f"{node.get('text')} {node.get('content-desc')}"
 
 
-def find(text, seconds=20, editable=False):
+def find(text, seconds=20, editable=False, exact=False):
     end = time.time() + seconds
     while time.time() < end:
         screen = nodes()
@@ -35,7 +35,8 @@ def find(text, seconds=20, editable=False):
             left, top, right, bottom = map(int, re.findall(r'\d+', frozen.get('bounds')))
             adb('shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2))
         for node in screen:
-            if text in label(node) and (not editable or node.get('class') == 'android.widget.EditText'):
+            matches = node.get('text') == text if exact else text in label(node)
+            if matches and (not editable or node.get('class') == 'android.widget.EditText'):
                 left, top, right, bottom = map(int, re.findall(r'\d+', node.get('bounds')))
                 if bottom - top > 20:
                     return (left + right) // 2, (top + bottom) // 2
@@ -102,7 +103,7 @@ fill('PIN de 4 cifras', '1234')
 shot('1b-datos')
 reach('Guardar y empezar')
 tap('Guardar y empezar')
-tap('Allow', seconds=30)
+tap('Allow', seconds=30, exact=True)
 need('Buenas tardes, Rosa')
 shot('2-pantalla')
 time.sleep(5)
@@ -127,7 +128,7 @@ shot('3-aviso')
 tap('Su recuerdo de hoy')
 need('Guardar', seconds=60)
 shot('4-pregunta')
-tap('Guardar')
+tap('Guardar', exact=True)
 reach('Con unas pocas palabras')
 box = next(n for n in nodes() if n.get('class') == 'android.widget.EditText')
 left, top, right, bottom = map(int, re.findall(r'\d+', box.get('bounds')))
@@ -136,7 +137,7 @@ adb('shell', 'input', 'text', 'Fui%sal%smercado')
 time.sleep(2)
 shot('5-teclado')
 assert 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method'), 'El teclado no está abierto'
-tap('Guardar')
+tap('Guardar', exact=True)
 need('guardado')
 tap('Ver mis recuerdos')
 need('Fui al mercado')
