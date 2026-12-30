@@ -29,7 +29,12 @@ def label(node):
 def find(text, seconds=20, editable=False):
     end = time.time() + seconds
     while time.time() < end:
-        for node in nodes():
+        screen = nodes()
+        frozen = next((n for n in screen if n.get('text') == 'Wait'), None)
+        if frozen is not None:
+            left, top, right, bottom = map(int, re.findall(r'\d+', frozen.get('bounds')))
+            adb('shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2))
+        for node in screen:
             if text in label(node) and (not editable or node.get('class') == 'android.widget.EditText'):
                 left, top, right, bottom = map(int, re.findall(r'\d+', node.get('bounds')))
                 if bottom - top > 20:
@@ -76,7 +81,10 @@ def fill(name, value):
 adb('root')
 time.sleep(3)
 adb('wait-for-device')
+# A slow launcher can freeze on the test machine and cover the app with its own dialog.
+adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
 adb('shell', 'settings', 'put', 'global', 'auto_time', '0')
+time.sleep(20)
 adb('shell', 'date', '123016002026.00')
 adb('install', sys.argv[1])
 adb('shell', 'monkey', '-p', PACKAGE, '-c', 'android.intent.category.LAUNCHER', '1')
