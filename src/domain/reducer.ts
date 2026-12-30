@@ -1,4 +1,4 @@
-import { emptyData, type AppData, type CarerState, type Fit, type Mood, type Profile, type RoutineItem, type Wellbeing } from './model';
+import { emptyData, type AppData, type CarerState, type Fit, type Memory, type Mood, type Person, type Profile, type Reminders, type RoutineItem, type Wellbeing } from './model';
 
 export type Action =
   | { type: 'load'; data: AppData }
@@ -12,6 +12,12 @@ export type Action =
   | { type: 'completeSession'; id: string; sessionId: string; date: string }
   | { type: 'rateSession'; id: string; mood: Mood; fit: Fit }
   | { type: 'backedUp'; date: string }
+  | { type: 'addMemory'; memory: Memory }
+  | { type: 'hideMemory'; id: string; hidden: boolean }
+  | { type: 'removeMemory'; id: string }
+  | { type: 'addPerson'; person: Person }
+  | { type: 'removePerson'; id: string }
+  | { type: 'setReminders'; reminders: Reminders }
   | { type: 'eraseAll' };
 
 const byDate = (a: { date: string }, b: { date: string }) => a.date.localeCompare(b.date);
@@ -49,6 +55,18 @@ export function reducer(data: AppData, action: Action): AppData {
       return { ...data, sessions: data.sessions.map(s => (s.id === action.id ? { ...s, mood: action.mood, fit: action.fit } : s)) };
     case 'backedUp':
       return { ...data, lastBackup: action.date };
+    case 'addMemory':
+      return { ...data, memories: [...data.memories, action.memory] };
+    case 'hideMemory':
+      return { ...data, memories: data.memories.map(m => (m.id === action.id ? { ...m, hidden: action.hidden } : m)) };
+    case 'removeMemory':
+      return { ...data, memories: data.memories.filter(m => m.id !== action.id) };
+    case 'addPerson':
+      return { ...data, album: [...data.album, action.person] };
+    case 'removePerson':
+      return { ...data, album: data.album.filter(p => p.id !== action.id) };
+    case 'setReminders':
+      return { ...data, reminders: action.reminders };
     case 'eraseAll':
       return { ...emptyData };
   }

@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { isCompact, isShort, sceneLayout, textScale } from '@/domain/layout';
@@ -9,6 +9,7 @@ import type { ArtName } from '@/domain/sessions';
 
 import { useStore } from '@/state/store';
 
+import { Photo } from './photo';
 import { scenes } from './theme';
 
 const art = {
@@ -35,37 +36,40 @@ export function useShort() {
 }
 
 type Props = {
-  moment: Moment; title: string; line: string; picture?: ArtName | 'noche'; board?: ReactNode;
+  moment: Moment; title: string; line: string; picture?: ArtName | 'noche'; photo?: { id: string; alt: string }; board?: ReactNode;
   /** The board needs the room: on phones the picture gives way to it. */
   crowded?: boolean;
   children: ReactNode;
 };
 
 /** Full-screen layout for the person: one sentence, one picture or activity, and large buttons always in sight. */
-export function Scene({ moment, title, line, picture, board, crowded, children }: Props) {
+export function Scene({ moment, title, line, picture, photo, board, crowded, children }: Props) {
   const { width, height } = useWindowDimensions();
   const scale = useTextScale();
-  const { compact, columns, pictureHeight } = sceneLayout(width, height, { board: !!board, crowded: !!crowded, large: scale > 1 });
+  const { compact, columns, pictureHeight } = sceneLayout(width, height, { board: !!board, crowded: !!crowded, large: scale > 1, photo: !!photo });
   const { bg, fg } = scenes[moment];
   const short = isShort(width, height);
   const pad = compact ? 16 : 40;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: bg }}>
+      <KeyboardAvoidingView enabled={Platform.OS !== 'web'} behavior="padding" style={s.fill}>
       <View role="main" style={s.main}>
-        <ScrollView style={s.fill} contentContainerStyle={[s.top, { padding: pad, gap: compact ? 14 : 32 }, short && s.topShort, columns && s.topColumns]}>
+        <ScrollView keyboardShouldPersistTaps="handled" style={s.fill} contentContainerStyle={[s.top, { padding: pad, gap: compact ? 14 : 32 }, short && s.topShort, columns && s.topColumns]}>
           <View aria-live="polite" style={columns ? s.half : undefined}>
             <Text role="heading" aria-level={1} style={[s.title, compact ? scaled(32, 38, scale) : scaled(58, 64, scale), { color: fg }]}>{title}</Text>
-            <Text style={[s.line, compact ? [scaled(21, 28, scale), s.lineCompact] : scaled(33, 43, scale), { color: fg }]}>{line}</Text>
+            {line ? <Text style={[s.line, compact ? [scaled(21, 28, scale), s.lineCompact] : scaled(33, 43, scale), { color: fg }]}>{line}</Text> : null}
           </View>
-          {(picture && pictureHeight) || board ? (
+          {(picture && pictureHeight) || photo || board ? (
             <View style={[s.board, columns && s.half]}>
               {picture && pictureHeight ? <Image source={art[picture]} style={[s.picture, { height: pictureHeight }]} contentFit="cover" aria-hidden /> : null}
+              {photo ? <Photo id={photo.id} alt={photo.alt} style={[s.picture, { height: pictureHeight }]} /> : null}
               {board}
             </View>
           ) : null}
         </ScrollView>
         <View style={[s.bar, { paddingHorizontal: pad, paddingBottom: compact ? 12 : 32, gap: compact ? 8 : 16 }]}>{children}</View>
       </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

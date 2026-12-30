@@ -20,4 +20,3 @@ export async function say(text: string) {
 }
 export const hush = () => Speech.stop();
 
-export const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;

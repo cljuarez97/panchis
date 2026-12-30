@@ -10,6 +10,7 @@ import { colors } from '@/ui/theme';
 const links: { href: Href; path: string; label: string }[] = [
   { href: '/cuidado', path: '/cuidado', label: 'Hoy' },
   { href: '/cuidado/sesiones', path: '/cuidado/sesiones', label: 'Sesiones' },
+  { href: '/cuidado/recuerdos', path: '/cuidado/recuerdos', label: 'Recuerdos' },
   { href: '/cuidado/bienestar', path: '/cuidado/bienestar', label: 'Bienestar' },
   { href: '/cuidado/ajustes', path: '/cuidado/ajustes', label: 'Ajustes' },
 ];

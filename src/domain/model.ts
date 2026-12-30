@@ -36,6 +36,17 @@ export const wellbeingSchema = z.object({
   suddenConfusion: z.boolean(),
 });
 
+export const photoIdSchema = z.string().regex(/^[a-z0-9-]{1,40}$/);
+export const personSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().trim().min(1, 'Escribe su nombre.').max(40),
+  about: z.string().trim().min(1, 'Escribe quién es.').max(120),
+  photoId: photoIdSchema.nullable(),
+});
+export const memorySchema = z.object({ id: z.string().min(1), date: day, text: z.string().trim().min(1).max(280), hidden: z.boolean() });
+export const remindersSchema = z.object({ diary: z.boolean(), diaryTime: z.number().int().min(0).max(1439), memory: z.boolean(), routine: z.boolean() });
+const defaultReminders = { diary: true, diaryTime: 19 * 60, memory: true, routine: false };
+
 export const appDataSchema = z.object({
   version: z.literal(1),
   profile: profileSchema.nullable(),
@@ -46,6 +57,9 @@ export const appDataSchema = z.object({
   sessions: z.array(z.object({ id: z.string(), sessionId: z.string(), date: day, mood: moodSchema.nullable(), fit: fitSchema.nullable() })),
   message: z.string().max(80),
   lastBackup: day.nullable().default(null),
+  memories: z.array(memorySchema).default([]),
+  album: z.array(personSchema).default([]),
+  reminders: remindersSchema.default(defaultReminders),
 });
 
 export type Support = z.infer<typeof supportSchema>;
@@ -58,6 +72,9 @@ export type RoutineKind = z.infer<typeof kindSchema>;
 export type Profile = z.infer<typeof profileSchema>;
 export type RoutineItem = z.infer<typeof routineItemSchema>;
 export type Wellbeing = z.infer<typeof wellbeingSchema>;
+export type Person = z.infer<typeof personSchema>;
+export type Memory = z.infer<typeof memorySchema>;
+export type Reminders = z.infer<typeof remindersSchema>;
 export type AppData = z.infer<typeof appDataSchema>;
 
 export const moodLabels: Record<Mood, string> = { alegria: 'Alegría', calma: 'Calma', tristeza: 'Tristeza', inquietud: 'Inquietud', enfado: 'Enfado' };
@@ -67,5 +84,5 @@ export const fitLabels: Record<Fit, string> = { facil: 'Muy fácil', adecuada: '
 export const kindLabels: Record<RoutineKind, string> = { medicacion: 'Medicación', comida: 'Comida', actividad: 'Actividad' };
 
 export const emptyData: AppData = {
-  version: 1, profile: null, routine: [], routineLog: [], wellbeing: [], carerChecks: [], sessions: [], message: '', lastBackup: null,
+  version: 1, profile: null, routine: [], routineLog: [], wellbeing: [], carerChecks: [], sessions: [], message: '', lastBackup: null, memories: [], album: [], reminders: defaultReminders,
 };

@@ -1,8 +1,9 @@
 import { useState } from 'react';
 
-import { backupName, lockBackup, openBackup, PASSWORD_MIN, type BackupProblem } from '@/domain/backup';
+import { backupName, lockBackup, openBackup, PASSWORD_MIN, type BackupProblem, type Photos } from '@/domain/backup';
 import { dateKey, longDate, parseKey } from '@/domain/dates';
 import type { AppData } from '@/domain/model';
+import { exportPhotos, importPhotos, keepPhotos } from '@/state/photos';
 import { useStore } from '@/state/store';
 import { useNow } from '@/state/use-now';
 
@@ -14,6 +15,8 @@ const problems: Record<BackupProblem, string> = {
   file: 'Este archivo no es una copia de Panchis.',
   password: 'La contraseña no coincide o el archivo está dañado.',
 };
+
+const photoIds = (data: AppData) => data.album.flatMap(p => p.photoId ?? []);
 
 export function BackupSection() {
   const { data, dispatch } = useStore();
@@ -34,7 +37,8 @@ export function BackupSection() {
     if (found.password || found.repeat) { setStatus('idle'); return; }
     setStatus('busy');
     try {
-      downloadText(backupName(today), await lockBackup({ ...data, lastBackup: today }, password));
+      const photos = await exportPhotos(photoIds(data));
+      downloadText(backupName(today), await lockBackup({ ...data, lastBackup: today }, photos, password));
       dispatch({ type: 'backedUp', date: today });
       setPassword(''); setRepeat('');
       setStatus('done');
@@ -44,7 +48,7 @@ export function BackupSection() {
   };
   return (
     <Section title="Copia de seguridad">
-      <Body>Descarga un archivo cifrado con todo lo guardado. Sirve para recuperarlo o pasarlo a otro celular.</Body>
+      <Body>Descarga un archivo cifrado con todo lo guardado, incluidos los recuerdos y las fotos. Sirve para recuperarlo o pasarlo a otro celular.</Body>
       <Body soft>{data.lastBackup ? `Última copia: ${longDate(parseKey(data.lastBackup))}.` : 'Todavía no hay ninguna copia.'}</Body>
       <Field label="Contraseña de la copia" value={password} onChangeText={setPassword} error={errors.password} hint="Anótala en un lugar seguro. Sin ella, nadie puede abrir la copia." {...secret} />
       <Field label="Repite la contraseña" value={repeat} onChangeText={setRepeat} error={errors.repeat} {...secret} />
@@ -61,7 +65,7 @@ export function RestoreSection({ onRestored }: { onRestored?: () => void }) {
   const [password, setPassword] = useState('');
   const [problem, setProblem] = useState('');
   const [busy, setBusy] = useState(false);
-  const [found, setFound] = useState<AppData | null>(null);
+  const [found, setFound] = useState<{ data: AppData; photos: Photos } | null>(null);
   if (!canUseFiles) return null;
 
   const reset = () => { setFile(null); setPassword(''); setProblem(''); setFound(null); };
@@ -78,18 +82,27 @@ export function RestoreSection({ onRestored }: { onRestored?: () => void }) {
     setBusy(true); setProblem('');
     const result = await openBackup(file.text, password);
     setBusy(false);
-    if (result.ok) setFound(result.data); else setProblem(problems[result.problem]);
+    if (result.ok) setFound(result); else setProblem(problems[result.problem]);
   };
-  const restore = () => {
+  const restore = async () => {
     if (!found) return;
-    dispatch({ type: 'load', data: found });
+    try {
+      // Photos go first: if they do not fit, the current data stays as it was.
+      await importPhotos(found.photos);
+    } catch {
+      reset();
+      setProblem('No hay espacio en este dispositivo para las fotos de la copia.');
+      return;
+    }
+    dispatch({ type: 'load', data: found.data });
+    keepPhotos(photoIds(found.data)).catch(() => {});
     onRestored?.();
   };
   return (
     <Section title="Recuperar una copia">
       {found ? (
         <>
-          <Body>{`Copia de ${found.profile?.personName}${found.lastBackup ? `, del ${longDate(parseKey(found.lastBackup))}` : ''}. Días anotados: ${found.wellbeing.length}. Sesiones: ${found.sessions.length}.`}</Body>
+          <Body>{`Copia de ${found.data.profile?.personName}${found.data.lastBackup ? `, del ${longDate(parseKey(found.data.lastBackup))}` : ''}. Días anotados: ${found.data.wellbeing.length}. Sesiones: ${found.data.sessions.length}. Recuerdos: ${found.data.memories.length}. Personas del álbum: ${found.data.album.length}.`}</Body>
           {data.profile ? <Banner tone="danger">Reemplaza todo lo que hay ahora en este dispositivo. No se puede deshacer.</Banner> : null}
           <Body soft>Se usará el PIN que tenía la copia.</Body>
           <Row>

@@ -6,7 +6,7 @@ import { dateKey, minutesOf, momentOf } from '@/domain/dates';
 import { initialSession, isFarewell, sessionReducer, sessions, sessionView, type Session } from '@/domain/sessions';
 import { useStore } from '@/state/store';
 import { useNow } from '@/state/use-now';
-import { newId } from '@/ui/actions';
+import { newId } from '@/domain/ids';
 import { CallCarer } from '@/ui/call-button';
 import { BigButton, Scene, useShort } from '@/ui/scene';
 

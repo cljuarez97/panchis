@@ -4,9 +4,10 @@ import { useState } from 'react';
 import { formatTime, parseTime } from '@/domain/dates';
 import { kindLabels, routineItemSchema, type RoutineKind } from '@/domain/model';
 import { useStore } from '@/state/store';
-import { newId } from '@/ui/actions';
+import { newId } from '@/domain/ids';
 import { BackupSection, RestoreSection } from '@/ui/backup';
 import { Banner, Body, Button, Choice, Field, Heading, Item, Page, Row, Section } from '@/ui/kit';
+import { RemindersSection } from '@/ui/reminders';
 import { ProfileForm } from '@/ui/profile-form';
 
 export default function Settings() {
@@ -24,6 +25,7 @@ export default function Settings() {
         ))}
         <RoutineForm />
       </Section>
+      <RemindersSection />
       <Section title="Personas y contacto">
         {data.profile ? <ProfileForm initial={data.profile} submit="Guardar cambios" onSave={profile => { dispatch({ type: 'saveProfile', profile }); setSavedProfile(true); }} /> : null}
         {savedProfile ? <Banner tone="ok">Cambios guardados.</Banner> : null}
@@ -34,7 +36,7 @@ export default function Settings() {
         <Body>Los datos se guardan solo en este dispositivo, sin cifrado propio de la app. Protégelo con código de bloqueo.</Body>
         {erasing ? (
           <>
-            <Banner tone="danger">Se borrarán la configuración, los registros y las sesiones. No se puede deshacer.</Banner>
+            <Banner tone="danger">Se borrarán la configuración, los registros, las sesiones, los recuerdos y las fotos. No se puede deshacer.</Banner>
             <Row>
               <Button kind="danger" label="Sí, borrar todo" onPress={() => dispatch({ type: 'eraseAll' })} />
               <Button label="Cancelar" onPress={() => setErasing(false)} />

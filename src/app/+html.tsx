@@ -10,7 +10,7 @@ export default function Html({ children }: PropsWithChildren) {
     <html {...htmlAttributes} lang="es">
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
         <meta name="description" content="Panchis acompaña a personas con pérdida de memoria y a quienes las cuidan." />
         <link rel="manifest" href={`${base}/manifest.webmanifest`} />
         <link rel="apple-touch-icon" href={`${base}/icon-192.png`} />

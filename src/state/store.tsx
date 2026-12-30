@@ -3,6 +3,7 @@ import { createContext, use, useEffect, useReducer, useState, type Dispatch, typ
 import { emptyData, type AppData } from '@/domain/model';
 import { reducer, type Action } from '@/domain/reducer';
 
+import { clearPhotos } from './photos';
 import { eraseData, loadData, saveData } from './storage';
 
 type Store = {
@@ -31,7 +32,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // The initial empty state is never written: after a failed read it would destroy what is stored.
     if (!ready || data === emptyData) return;
-    const write = data.profile ? saveData(data) : eraseData();
+    const write = data.profile ? saveData(data) : Promise.all([eraseData(), clearPhotos()]);
     write.then(() => setStorageError(false)).catch(() => setStorageError(true));
   }, [data, ready]);
 

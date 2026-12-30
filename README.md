@@ -35,7 +35,17 @@ pnpm web
 - Los avisos recomiendan hablar con un profesional; no interpretan ni diagnostican.
 - En celular y en tableta, la persona nunca tiene que desplazarse para encontrar un botón.
 - La copia de seguridad es un archivo cifrado con la contraseña de quien cuida (AES-256-GCM, PBKDF2). Sin esa contraseña no se puede abrir. Por ahora solo existe en la versión web.
+- Los recuerdos se muestran con su fecha y las fotos con su nombre: nunca se pregunta "¿quién es?". Quien cuida puede ocultar los que causen tristeza.
+- Los avisos no muestran medicación, recuerdos ni datos de salud, porque se leen con la pantalla bloqueada.
 - El PIN evita entradas accidentales. No es una medida de seguridad y los datos locales no están cifrados por la app.
+
+## Avisos diarios
+
+- **App de Android:** los programa el propio teléfono, sin internet ni servidor.
+- **Web:** un navegador no puede avisar a una hora fija sin servidor, así que genera un archivo de calendario con alarma diaria.
+- **iPhone:** la app nativa necesita una cuenta de desarrollador de Apple; mientras tanto se usa el calendario.
+
+El flujo `Android test build` (GitHub Actions, manual) crea un APK de prueba y comprueba el aviso en un emulador. Va firmado con la clave pública de depuración: no sirve para publicar en una tienda. Usa `USE_EXACT_ALARM` para que el aviso llegue a su hora; Google Play solo lo admite en algunas apps, así que habrá que revisarlo antes de publicar allí.
 
 ## País
 
