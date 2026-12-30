@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -52,6 +53,7 @@ export function Scene({ moment, title, line, picture, photo, board, crowded, chi
   const pad = compact ? 16 : 40;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: bg }}>
+      <StatusBar style={moment === 'noche' ? 'light' : 'dark'} />
       <KeyboardAvoidingView enabled={Platform.OS !== 'web'} behavior="padding" style={s.fill}>
       <View role="main" style={s.main}>
         <ScrollView keyboardShouldPersistTaps="handled" style={s.fill} contentContainerStyle={[s.top, { padding: pad, gap: compact ? 14 : 32 }, short && s.topShort, columns && s.topColumns]}>

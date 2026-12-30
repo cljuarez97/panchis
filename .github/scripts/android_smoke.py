@@ -70,12 +70,17 @@ def reach(text, **options):
     need(text, **options)
 
 
+def hide_keyboard():
+    if 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method'):
+        adb('shell', 'input', 'keyevent', 'BACK')
+        time.sleep(1.5)
+
+
 def fill(name, value):
     reach(name, editable=True)
     tap(name, editable=True)
     adb('shell', 'input', 'text', value)
-    adb('shell', 'input', 'keyevent', '111')
-    time.sleep(1)
+    hide_keyboard()
 
 
 adb('root')
@@ -94,6 +99,7 @@ fill('Nombre de la persona a la que cuidas', 'Rosa')
 fill('Tu nombre', 'Ana')
 fill('Tu teléfono', '55000000')
 fill('PIN de 4 cifras', '1234')
+shot('1b-datos')
 reach('Guardar y empezar')
 tap('Guardar y empezar')
 tap('Allow', seconds=30)
@@ -129,6 +135,7 @@ adb('shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2))
 adb('shell', 'input', 'text', 'Fui%sal%smercado')
 time.sleep(2)
 shot('5-teclado')
+assert 'mInputShown=true' in adb('shell', 'dumpsys', 'input_method'), 'El teclado no está abierto'
 tap('Guardar')
 need('guardado')
 tap('Ver mis recuerdos')

@@ -6,7 +6,7 @@ import { ProfileForm } from '@/ui/profile-form';
 export default function Setup() {
   const { dispatch, storageError } = useStore();
   return (
-    <Page>
+    <Page alone>
       <Heading level={1}>Preparar Panchis</Heading>
       <Body>Sirve en celular y en tableta. Lo configura quien cuida; después, deja abierta la pantalla de la persona.</Body>
       {storageError ? <Banner tone="danger">No se pueden guardar datos en este dispositivo.</Banner> : null}

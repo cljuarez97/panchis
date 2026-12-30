@@ -1,15 +1,20 @@
+import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors } from './theme';
 
-export function Page({ children }: { children: ReactNode }) {
+/** `alone` is for pages without the navigation bar above, which already keeps clear of the status bar. */
+export function Page({ children, alone }: { children: ReactNode; alone?: boolean }) {
   return (
-    <SafeAreaView style={s.page} edges={['left', 'right', 'bottom']}>
+    <SafeAreaView style={s.page} edges={alone ? ['top', 'left', 'right', 'bottom'] : ['left', 'right', 'bottom']}>
+      <StatusBar style="dark" />
+      <KeyboardAvoidingView enabled={Platform.OS !== 'web'} behavior="padding" style={s.page}>
       <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
         <View role="main" style={s.column}>{children}</View>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
